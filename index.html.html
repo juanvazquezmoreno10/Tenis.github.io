@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda Adidas</title>
+  <style>
+    body {font-family: Arial, sans-serif; margin:0; background:#f4f4f4;}
+    header {background:#000; color:#fff; padding:15px 30px; display:flex; justify-content:space-between; align-items:center;}
+    header h1 {margin:0; font-size:1.5em;}
+    nav button {color:#fff; background:none; border:none; margin-left:20px; font-weight:bold; cursor:pointer; font-size:1em;}
+    nav button:hover {color:#ccc;}
+    .seccion {padding:30px; display:none;}
+    .seccion.active {display:block;}
+    .seccion h2 {text-align:center; margin-bottom:20px;}
+    .productos {display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px;}
+    .producto {background:#fff; border-radius:10px; padding:15px; text-align:center; box-shadow:0 4px 8px rgba(0,0,0,0.1);}
+    .producto img {max-width:100%; border-radius:10px;}
+    .precio {font-weight:bold; margin:10px 0;}
+    .btn {background:#000; color:#fff; border:none; padding:10px 15px; border-radius:5px; cursor:pointer;}
+    .btn:hover {background:#444;}
+    footer {background:#000; color:#fff; text-align:center; padding:15px; margin-top:30px;}
+
+    /* Modal de pago */
+    .modal {
+      display:none;
+      position:fixed;
+      top:0; left:0; right:0; bottom:0;
+      background:rgba(0,0,0,0.6);
+      justify-content:center;
+      align-items:center;
+      z-index:1000;
+    }
+    .modal-content {
+      background:#fff;
+      padding:30px;
+      border-radius:10px;
+      width:350px;
+      position:relative;
+    }
+    .cerrar {
+      position:absolute;
+      top:10px;
+      right:15px;
+      cursor:pointer;
+      font-weight:bold;
+      font-size:20px;
+    }
+    .modal-content label {display:block; margin:10px 0 5px;}
+    .modal-content input {width:100%; padding:8px; margin-bottom:15px; border:1px solid #ccc; border-radius:5px;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Adidas Store</h1>
+    <nav>
+      <button onclick="mostrarSeccion('hombres')">Hombres</button>
+      <button onclick="mostrarSeccion('mujeres')">Mujeres</button>
+      <button onclick="mostrarSeccion('ninos')">Niños</button>
+      <button onclick="mostrarSeccion('badbunny')">Bad Bunny</button>
+    </nav>
+  </header>
+
+  <!-- Sección Hombres -->
+  <section class="seccion active" id="hombres">
+    <h2>Tenis para Hombres</h2>
+    <div class="productos">
+      <div class="producto">
+        <img src="Ultraboost.jpg" alt="Ultraboost">
+        <h3>Ultraboost</h3>
+        <div class="precio">$3,499 MXN</div>
+        <button class="btn" onclick="abrirPago('Ultraboost', 3499)">Comprar</button>
+      </div>
+      <div class="producto">
+        <img src="Superstar.jpg" alt="Superstar">
+        <h3>Superstar</h3>
+        <div class="precio">$2,999 MXN</div>
+        <button class="btn" onclick="abrirPago('Superstar', 2999)">Comprar</button>
+      </div>
+      <div class="producto">
+        <img src="Court Vision.jpg" alt="Court Vision">
+        <h3>Court Vision</h3>
+        <div class="precio">$2,499 MXN</div>
+        <button class="btn" onclick="abrirPago('Court Vision', 2499)">Comprar</button>
+      </div>
+      <div class="producto">
+        <img src="Revolution 6.jpg" alt="Revolution 6">
+        <h3>Revolution 6</h3>
+        <div class="precio">$1,799 MXN</div>
+        <button class="btn" onclick="abrirPago('Revolution 6', 1799)">Comprar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Mujeres -->
+  <section class="seccion" id="mujeres">
+    <h2>Tenis para Mujeres</h2>
+    <div class="productos">
+      <div class="producto">
+        <img src="NMD.jpg" alt="NMD">
+        <h3>NMD</h3>
+        <div class="precio">$3,299 MXN</div>
+        <button class="btn" onclick="abrirPago('NMD', 3299)">Comprar</button>
+      </div>
+      <div class="producto">
+        <img src="Blazer Low.jpg" alt="Blazer Low">
+        <h3>Blazer Low</h3>
+        <div class="precio">$2,899 MXN</div>
+        <button class="btn" onclick="abrirPago('Blazer Low', 2899)">Comprar</button>
+      </div>
+      <div class="producto">
+        <img src="Pegasus 40.jpg" alt="Pegasus 40">
+        <h3>Pegasus 40</h3>
+        <div class="precio">$3,499 MXN</div>
+        <button class="btn" onclick="abrirPago('Pegasus 40', 3499)">Comprar</button>
+      </div>
+      <div class="producto">
+        <img src="Galaxy 6.jpg" alt="Galaxy 6">
+        <h3>Galaxy 6 </h3>
+        <div class="precio">$2,099 MXN</div>
+        <button class="btn" onclick="abrirPago('Galaxy 6', 2099)">Comprar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Niños -->
+  <section class="seccion" id="ninos">
+    <h2>Tenis para Niños</h2>
+    <div class="productos">
+      <div class="producto">
+        <img src="ZX Kids.jpg" alt="ZX Kids">
+        <h3>ZX Kids</h3>
+        <div class="precio">$1,299 MXN</div>
+        <button class="btn" onclick="abrirPago('ZX Kids', 1299)">Comprar</button>
+      </div>
+      <div class="producto">
+        <img src="Superstar Kids.jpg" alt="Superstar Kids">
+        <h3>Superstar Kids</h3>
+        <div class="precio">$1,499 MXN</div>
+        <button class="btn" onclick="abrirPago('Superstar Kids', 1499)">Comprar</button>
+      </div>
+      <div class="producto">
+        <img src="Ultraboost Kids.jpg" alt="Ultraboost Kids">
+        <h3>Ultraboost Kids</h3>
+        <div class="precio">$1,799 MXN</div>
+        <button class="btn" onclick="abrirPago('Ultraboost Kids', 1799)">Comprar</button>
+      </div>
+      <div class="producto">
+        <img src="NMD Kids.jpg" alt="NMD Kids">
+        <h3>NMD Kids</h3>
+        <div class="precio">$1,699 MXN</div>
+        <button class="btn" onclick="abrirPago('NMD Kids', 1699)">Comprar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Bad Bunny -->
+  <section class="seccion" id="badbunny">
+    <h2>Tenis Bad Bunny</h2>
+    <div class="productos">
+      <div class="producto">
+        <img src="Bad Bunny Forum Low.jpg" alt="Bad Bunny 1">
+        <h3>Bad Bunny Forum Low</h3>
+        <div class="precio">$5,499 MXN</div>
+        <button class="btn" onclick="abrirPago('Bad Bunny Forum Low', 5499)">Comprar</button>
+      </div>
+      <div class="producto">
+        <img src="Bad Bunny Response CL.jpg" alt="Bad Bunny 2">
+        <h3>Bad Bunny Response CL</h3>
+        <div class="precio">$5,999 MXN</div>
+        <button class="btn" onclick="abrirPago('Bad Bunny Response CL', 5999)">Comprar</button>
+      </div>
+      <div class="producto">
+        <img src="Bad Bunny Campus.jpg" alt="Bad Bunny 3">
+        <h3>Bad Bunny Campus</h3>
+        <div class="precio">$6,299 MXN</div>
+        <button class="btn" onclick="abrirPago('Bad Bunny Campus', 6299)">Comprar</button>
+      </div>
+      <div class="producto">
+        <img src="Bad Bunny Ballerina.jpg" alt="Bad Bunny 4">
+        <h3>Bad Bunny Ballerina</h3>
+        <div class="precio">$6,499 MXN</div>
+        <button class="btn" onclick="abrirPago('Bad Bunny Ballerina', 6499)">Comprar</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Adidas Store (Demo) - Página de ejemplo</p>
+  </footer>
+
+  <!-- Modal de pedido -->
+  <div class="modal" id="modalPago">
+    <div class="modal-content">
+      <span class="cerrar" onclick="cerrarPago()">&times;</span>
+      <h2>🛒 Pedido</h2>
+      <p id="productoSeleccionado"></p>
+      <form onsubmit="finalizarCompra(); return false;">
+        <label>Dirección de entrega</label>
+        <input type="text" id="direccionEntrega" placeholder="Ingresa tu dirección" required>
+        <button type="submit" class="btn">Finalizar Pedido</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Carrito simulado
+    let carrito = [];
+
+    function abrirPago(nombre, precio) {
+      // Agrega el producto al carrito
+      carrito.push({ nombre: nombre, precio: precio });
+      // Muestra el modal para poner la dirección
+      document.getElementById('productoSeleccionado').innerText =
+        'Productos en tu carrito:\n' + carrito.map(p => p.nombre + ' - $' + p.precio + ' MXN').join('\n');
+      document.getElementById('modalPago').style.display = 'flex';
+    }
+
+    function finalizarCompra() {
+      const direccion = document.getElementById('direccionEntrega').value;
+      let total = carrito.reduce((sum, p) => sum + p.precio, 0);
+      alert('Pedido confirmado!\nTotal: $' + total + ' MXN\nSe enviará a: ' + direccion);
+      carrito = [];
+      cerrarPago();
+    }
+
+    function cerrarPago() {
+      document.getElementById('modalPago').style.display = 'none';
+    }
+
+    window.onclick = function(event) {
+      let modal = document.getElementById('modalPago');
+      if (event.target == modal) {
+        modal.style.display = 'none';
+      }
+    }
+
+    function mostrarSeccion(seccionId) {
+      const secciones = document.querySelectorAll('.seccion');
+      secciones.forEach(s => s.classList.remove('active'));
+      document.getElementById(seccionId).classList.add('active');
+    }
+  </script>
+</body>
+</html>
